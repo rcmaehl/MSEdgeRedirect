@@ -49,6 +49,17 @@ Func _Bool($sString)
 	EndSwitch
 EndFunc
 
+; Ini values are strings: map "True"/"False" to Bool, keep numbers and paths as-is
+Func _IniValue($sValue)
+	Switch $sValue
+		Case "True"
+			Return True
+		Case "False"
+			Return False
+	EndSwitch
+	Return $sValue
+EndFunc
+
 Func _GetSettingValue($sSetting, $sType = Null, $sLocation = Null)
 
 	Local $iLoop
@@ -136,13 +147,13 @@ Func _GetSettingValue($sSetting, $sType = Null, $sLocation = Null)
 					ContinueCase
 
 				Case Not IniRead(@LocalAppDataDir & "\MSEdgeRedirect\Settings.ini", "Settings", $sSetting, Null) = Null And Not $bPortable
-					$vReturn = _Bool(IniRead(@LocalAppDataDir & "\MSEdgeRedirect\Settings.ini", "Settings", $sSetting, False))
+					$vReturn = _IniValue(IniRead(@LocalAppDataDir & "\MSEdgeRedirect\Settings.ini", "Settings", $sSetting, False))
 
 				Case $sLocation = "Portable"
 					ContinueCase
 
 				Case Not IniRead(@ScriptDir & "\Settings.ini", "Settings", $sSetting, Null) = Null
-					$vReturn = _Bool(IniRead(@ScriptDir & "\Settings.ini", "Settings", $sSetting, False))
+					$vReturn = _IniValue(IniRead(@ScriptDir & "\Settings.ini", "Settings", $sSetting, False))
 
 				Case FileExists($sLocation)
 					$vReturn = IniRead($sLocation, "Settings", $sSetting, False)
