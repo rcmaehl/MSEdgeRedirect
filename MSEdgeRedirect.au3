@@ -579,7 +579,9 @@ Func _registerProcessCreation()
 
     ; Queries the __InstanceCreationEvent events on the WMI class Win32_Process every 100 ms.
 	;MsgBox(0, "", _GetSettingValue("SMRefresh", "Int"))
-    $oWMI.ExecNotificationQueryAsync($oSink, "SELECT * FROM __InstanceCreationEvent WITHIN " & _GetSettingValue("SMRefresh", "Int") & " WHERE TargetInstance ISA 'Win32_Process' AND (TargetInstance.name = 'msedge.exe')")
+	Local $iRefresh = _GetSettingValue("SMRefresh", "Int")
+	If $iRefresh < 1 Then $iRefresh = 1 ; WMI rejects WITHIN 0 (unset setting)
+    $oWMI.ExecNotificationQueryAsync($oSink, "SELECT * FROM __InstanceCreationEvent WITHIN " & $iRefresh & " WHERE TargetInstance ISA 'Win32_Process' AND (TargetInstance.name = 'msedge.exe')")
 EndFunc
 
 Func RepairCMDLine($aCMDLine)
