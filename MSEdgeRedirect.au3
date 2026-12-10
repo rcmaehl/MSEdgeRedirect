@@ -459,12 +459,12 @@ Func ReactiveMode($bHide = False)
 
 	If $bHide Then TraySetState($TRAY_ICONSTATE_HIDE)
 
+	Local $iPID
 	Local $sRegex
-	Local $iSIHost = ProcessExists("sihost.exe")
-	Local $bHavePath = True
 	Local $aProcessList
-	Local $sProcessPath
-	Local $sCommandline	
+	Local $sCommandline
+	Local $sChecked = "|" ; msedge.exe PIDs already inspected that aren't redirect calls
+	Local $sStillRunning
 
 	If _GetSettingValue("NoApps") Then
 		$sRegex = "(?i).*(microsoft\-edge|app\-id).*"
@@ -475,28 +475,27 @@ Func ReactiveMode($bHide = False)
 	While True
 		$hMsg = TrayGetMsg()
 
-		$aProcessList = _WinAPI_EnumChildProcess($iSIHost)
-		If @error Then 
-			$aProcessList = ProcessList("msedge.exe")
-			For $iLoop = 1 To $aProcessList[0][0] - 1
-				$sCommandline = _WinAPI_GetProcessCommandLine($aProcessList[$iLoop][1])
-				If StringRegExp($sCommandline, $sRegex) Then
-					ProcessClose($aProcessList[$iLoop][1])
-					_DecodeAndRun(Default, $sCommandline)
-				EndIf
-			Next
-		Else
-			ProcessClose($aProcessList[1][0])
-			$sCommandline = _WinAPI_GetProcessCommandLine($aProcessList[1][0])
-			$sProcessPath = _WinAPI_GetProcessFileName($aProcessList[1][0])
-			If @error Then $bHavePath = False
-			If StringRegExp($sCommandline, $sRegex) Then
-				_DecodeAndRun(Default, $sCommandline)
-			ElseIf $bHavePath = True Then
-				;Relaunch other processes without SIHOST Parent
-				_SafeRun($sProcessPath, $sCommandline)
+		; Only ever inspect msedge.exe, and only close it once its command line is known to be a redirect call.
+		; Closing whatever SIHost had launched and relaunching it by path killed Calculator, Phone Link,
+		; Copilot, Control Center and other packaged apps, which can't be started that way (#395, #459)
+		$aProcessList = ProcessList("msedge.exe")
+		$sStillRunning = "|"
+		For $iLoop = 1 To $aProcessList[0][0] Step 1
+			$iPID = $aProcessList[$iLoop][1]
+			If StringInStr($sChecked, "|" & $iPID & "|") Then
+				$sStillRunning &= $iPID & "|"
+				ContinueLoop
 			EndIf
-		EndIf
+			$sCommandline = _WinAPI_GetProcessCommandLine($iPID)
+			If @error Then ContinueLoop ; Unreadable or already gone, retry next pass
+			If StringRegExp($sCommandline, $sRegex) Then
+				ProcessClose($iPID)
+				_DecodeAndRun(Default, $sCommandline)
+			Else
+				$sStillRunning &= $iPID & "|"
+			EndIf
+		Next
+		$sChecked = $sStillRunning
 
 		Switch $hMsg
 
