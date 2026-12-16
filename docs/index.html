@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MSEdgeRedirect routes links opened by Microsoft Edge processes to your default browser, with options for search, news and weather destinations.">
+  <meta name="theme-color" content="#10141d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MSEdgeRedirect — Choose your browser">
+  <meta property="og:description" content="A tool to redirect News, Search, Widgets, Weather, and more to your default browser.">
+  <meta property="og:image" content="assets/Splash.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>MSEdgeRedirect — Choose your browser</title>
+  <link rel="icon" href="assets/MSEdgeRedirect.ico" sizes="any">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="MSEdgeRedirect home">
+        <img src="assets/MSEdgeRedirect.ico" width="36" height="36" alt="">
+        <span>MSEdge<span class="brand-accent">Redirect</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#install">Installation</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-github" href="https://github.com/rcmaehl/MSEdgeRedirect" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+          <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section-wrap" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> Open source · Windows</div>
+        <h1>Your browser.<br><span>Your choice.</span></h1>
+        <p class="hero-lede">MSEdgeRedirect sends links opened by Microsoft Edge processes to your default browser — and gives you options for where search, news, and weather links go.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/rcmaehl/MSEdgeRedirect/releases/latest/download/MSEdgeRedirect.exe">
+            Download for Windows <span aria-hidden="true">↓</span>
+          </a>
+          <a class="button button-secondary" href="https://github.com/rcmaehl/MSEdgeRedirect">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.4-3.8 1.4a13.2 13.2 0 0 0-6.9 0C5.5 1.1 4.3 1.5 4.3 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.7V22"></path></svg>
+            View on GitHub
+          </a>
+        </div>
+        <p class="hero-note">Free and open source under LGPL-3.0 · The project is currently marked beta.</p>
+      </div>
+      <div class="hero-art" aria-label="A link being routed from an Edge-triggered event to your default browser">
+        <div class="art-glow"></div>
+        <div class="route-card">
+          <div class="route-card-top"><span class="window-dots"><i></i><i></i><i></i></span><span>Link routing</span><span class="live-pill">READY</span></div>
+          <div class="route-row">
+            <div class="app-icon edge-icon" aria-hidden="true"><span></span></div>
+            <div class="route-label"><strong>Edge-triggered link</strong><small>Windows link request</small></div>
+            <span class="route-arrow" aria-hidden="true">→</span>
+          </div>
+          <div class="route-track" aria-hidden="true"><span></span></div>
+          <div class="route-row route-destination">
+            <div class="app-icon browser-icon" aria-hidden="true"><span></span></div>
+            <div class="route-label"><strong>Your default browser</strong><small>Where the link opens</small></div>
+            <span class="check-mark" aria-hidden="true">✓</span>
+          </div>
+          <div class="route-foot"><span class="pulse-dot"></span> Passes the URL to your chosen browser</div>
+        </div>
+        <div class="floating-tag tag-search"><span aria-hidden="true">⌕</span> Search</div>
+        <div class="floating-tag tag-weather"><span aria-hidden="true">☼</span> Weather</div>
+      </div>
+    </section>
+
+    <div class="fact-strip section-wrap" aria-label="Project details">
+      <div><span class="fact-icon">↗</span><span>Redirects Edge-opened links</span></div>
+      <div><span class="fact-icon">⌕</span><span>Configurable destinations</span></div>
+      <div><span class="fact-icon">⌘</span><span>Open source · LGPL-3.0</span></div>
+    </div>
+
+    <section class="content-section section-wrap" id="features">
+      <div class="section-heading">
+        <p class="eyebrow">Take back the click</p>
+        <h2>More control over<br>where links take you.</h2>
+        <p>MSEdgeRedirect handles supported links that would otherwise open in Microsoft Edge. It doesn't replace the browser you use every day.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon icon-browser"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3.5 9h9l3 5-4 7m3-18-3 6 3 5h6"></path></svg></div>
+          <h3>Use your default browser</h3>
+          <p>Passes supported Microsoft Edge process links along to the browser you've set as your Windows default.</p>
+          <span class="card-index">01 / ROUTING</span>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon icon-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></div>
+          <h3>Choose a search destination</h3>
+          <p>Configure search redirection to a listed provider or a custom search URL. Options in the project include Google, DuckDuckGo, Brave, and more.</p>
+          <span class="card-index">02 / SEARCH</span>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon icon-weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7Z"></path><path d="M12 2v2m-7 1 1.5 1.5M19 5l-1.5 1.5"></path></svg></div>
+          <h3>Set other destinations</h3>
+          <p>Supported settings can redirect MSN news and weather links, with provider choices available for each.</p>
+          <span class="card-index">03 / NEWS &amp; WEATHER</span>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon icon-tune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg></div>
+          <h3>Keep the scope clear</h3>
+          <p>Options also cover supported widget, Spotlight, app-link, and PDF flows. Only links routed through Edge are in scope.</p>
+          <span class="card-index">04 / OPTIONS</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="section-wrap how-inner">
+        <div class="section-heading">
+          <p class="eyebrow">A simple hand-off</p>
+          <h2>From click to<br>your browser.</h2>
+          <p>The tool filters and passes command-line arguments from Microsoft Edge processes. It does not rely on taking over the <code>microsoft-edge:</code> protocol handler.</p>
+        </div>
+        <div class="workflow" aria-label="Three-step link redirection workflow">
+          <article class="workflow-step">
+            <span class="step-number">01</span>
+            <div class="workflow-symbol symbol-event" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5m-5 4h8"></path></svg></div>
+            <h3>A link is requested</h3>
+            <p>A Windows feature or app launches a link through an Edge process.</p>
+          </article>
+          <span class="workflow-connector" aria-hidden="true">·······›</span>
+          <article class="workflow-step">
+            <span class="step-number">02</span>
+            <div class="workflow-symbol symbol-filter" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v5l-4 2v-7z"></path></svg></div>
+            <h3>MSEdgeRedirect filters</h3>
+            <p>It reads the supported URL and applies the destination options you've configured.</p>
+          </article>
+          <span class="workflow-connector" aria-hidden="true">·······›</span>
+          <article class="workflow-step">
+            <span class="step-number">03</span>
+            <div class="workflow-symbol symbol-browser" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.5 9h9l3 5-4 7m3-18-3 6 3 5h6"></path></svg></div>
+            <h3>Your browser opens</h3>
+            <p>The resulting link is handed off to your configured default browser.</p>
+          </article>
+        </div>
+        <p class="workflow-caveat"><span aria-hidden="true">i</span> MSEdgeRedirect only handles links that attempt to open in Microsoft Edge. It doesn't change results generated within other applications.</p>
+      </div>
+    </section>
+
+    <section class="content-section section-wrap install-section" id="install">
+      <div class="section-heading">
+        <p class="eyebrow">Get started</p>
+        <h2>Installation, without<br>the guesswork.</h2>
+        <p>Choose an official Windows download below. MSEdgeRedirect is a Windows application; the project does not list macOS or Linux builds.</p>
+      </div>
+      <div class="download-grid" aria-label="Official download options">
+        <article class="download-card download-windows">
+          <div class="download-platform"><span class="platform-symbol" aria-hidden="true">⊞</span><span class="support-tag">WINDOWS 10+</span></div>
+          <h3>Windows</h3>
+          <p>Download the latest stable executable directly from the official GitHub release.</p>
+          <a class="button button-primary" href="https://github.com/rcmaehl/MSEdgeRedirect/releases/latest/download/MSEdgeRedirect.exe">Download .exe <span aria-hidden="true">↓</span></a>
+          <a class="download-secondary" href="https://nightly.link/rcmaehl/MSEdgeRedirect/workflows/MSER/0.8.1.0-dev/mser.zip">Get testing build (nightly) <span aria-hidden="true">↗</span></a>
+          <a class="download-secondary" href="https://github.com/rcmaehl/MSEdgeRedirect/releases/latest">Release notes and other files <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="download-card download-unavailable">
+          <div class="download-platform"><span class="platform-symbol" aria-hidden="true">⌘</span><span class="support-tag">NOT LISTED</span></div>
+          <h3>macOS</h3>
+          <p>The project README lists Windows 10 as the minimum operating system. There is no official macOS build listed.</p>
+          <span class="platform-note">No macOS download available</span>
+        </article>
+        <article class="download-card download-unavailable">
+          <div class="download-platform"><span class="platform-symbol" aria-hidden="true">◈</span><span class="support-tag">NOT LISTED</span></div>
+          <h3>Linux</h3>
+          <p>The project README lists Windows 10 as the minimum operating system. There is no official Linux build listed.</p>
+          <span class="platform-note">No Linux download available</span>
+        </article>
+      </div>
+      <div class="package-downloads">
+        <div><h3>Prefer a package manager?</h3><p>These Windows package options are listed in the project README.</p></div>
+        <a href="https://community.chocolatey.org/packages/msedgeredirect/">Chocolatey <span aria-hidden="true">↗</span></a>
+        <a href="https://scoop.sh/#/apps?q=msedgeredirect&s=0&d=1&o=true">Scoop <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/microsoft/winget-pkgs/tree/master/manifests/r/rcmaehl/MSEdgeRedirect">WinGet <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="install-layout">
+        <div class="install-steps">
+          <article class="install-step">
+            <span class="step-number">01</span>
+            <div><h3>Download the Windows executable</h3><p>Use the direct download above, or open the official release page to review release notes and other files.</p></div>
+          </article>
+          <article class="install-step">
+            <span class="step-number">02</span>
+            <div><h3>Launch and configure</h3><p>Run the application and choose your preferred configuration options. Active Mode requires administrator rights once.</p></div>
+          </article>
+          <article class="install-step">
+            <span class="step-number">03</span>
+            <div><h3>Choose the default browser</h3><p>Set your preferred browser as the Windows default. If Windows shows an “open with” prompt for MSEdgeRedirect, the README says to select the featured Microsoft Edge entry.</p></div>
+          </article>
+        </div>
+        <aside class="requirements-card">
+          <div class="requirements-heading"><span class="requirements-mark" aria-hidden="true">⌘</span><div><h3>Before you begin</h3><p>Requirements from the project README</p></div></div>
+          <dl>
+            <div><dt>Minimum OS</dt><dd>Windows 10</dd></div>
+            <div><dt>Recommended OS</dt><dd>Latest Windows 11 build</dd></div>
+            <div><dt>Memory</dt><dd>40 MB free minimum</dd></div>
+            <div><dt>Storage</dt><dd>5 MB free minimum</dd></div>
+          </dl>
+          <a class="text-link" href="https://github.com/rcmaehl/MSEdgeRedirect/releases/latest/download/MSEdgeRedirect.exe">Download latest Windows .exe <span aria-hidden="true">↓</span></a>
+          <p class="requirements-note">The project is marked beta. Check release notes for current guidance and changes.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="supported-section" id="supported">
+      <div class="section-wrap">
+        <div class="section-heading supported-heading">
+          <p class="eyebrow">Supported functionality</p>
+          <h2>Designed for specific<br>Windows link flows.</h2>
+          <p>These are the areas described in the README and handled by the project. Support depends on how an app or Windows feature opens its link.</p>
+        </div>
+        <div class="support-list">
+          <div class="support-row"><span class="support-symbol">↗</span><div><h3>Edge-opened links</h3><p>Links launched through Microsoft Edge processes are passed to your default browser.</p></div><span class="support-tag">CORE</span></div>
+          <div class="support-row"><span class="support-symbol">⌕</span><div><h3>Search and news</h3><p>Bing search links can use a configured search provider; supported MSN news links can be redirected to Google or DuckDuckGo.</p></div><span class="support-tag">OPTIONS</span></div>
+          <div class="support-row"><span class="support-symbol">☼</span><div><h3>Weather and Windows links</h3><p>Supported weather, widget, Spotlight, and app-link flows have handling in the project.</p></div><span class="support-tag">SELECT FLOWS</span></div>
+          <div class="support-row"><span class="support-symbol">PDF</span><div><h3>PDF links</h3><p>PDF handling can be configured to use a selected application; behavior depends on your settings.</p></div><span class="support-tag">OPTIONAL</span></div>
+        </div>
+        <p class="support-limit">Not a system-wide search replacement: results generated inside another application are not changed unless that app attempts to open a link through Edge.</p>
+      </div>
+    </section>
+
+    <section class="release-section section-wrap" id="release">
+      <div class="release-glow"></div>
+      <div class="release-copy">
+        <p class="eyebrow">Latest release</p>
+        <h2>Get the current version<br>from the source.</h2>
+        <p>Version numbers, downloads, and release notes can change. Visit the official Releases page for the latest information.</p>
+      </div>
+      <a class="button button-primary release-button" href="https://github.com/rcmaehl/MSEdgeRedirect/releases/latest">View latest release <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="faq-section section-wrap" id="faq">
+      <div class="section-heading">
+        <p class="eyebrow">Good to know</p>
+        <h2>Frequently asked<br>questions.</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Will it change every search to my preferred search engine?</summary>
+          <p>No. It can redirect supported Bing search links that open through Microsoft Edge. Searches generated inside other apps are not changed.</p>
+        </details>
+        <details>
+          <summary>What if MSEdgeRedirect is not listed in Windows’ “open with” menu?</summary>
+          <p>The project README says to select the featured Microsoft Edge entry; MSEdgeRedirect should still function.</p>
+        </details>
+        <details>
+          <summary>Can I choose a custom search or weather destination?</summary>
+          <p>The project includes custom destination options for search and weather. Available settings and URL formats are managed in the application.</p>
+        </details>
+        <details>
+          <summary>Does it work if Microsoft Edge is removed?</summary>
+          <p>The README documents compatibility with AveYo’s Edge Removal tool, which retains a needed component. Other removal methods may require reinstalling Edge Stable before using that tool. Check the original documentation for current details.</p>
+        </details>
+        <details>
+          <summary>How do I troubleshoot a link that is not redirected?</summary>
+          <p>The README suggests pressing Windows + R and running <code>microsoft-edge:https://google.com</code>. If it does not redirect, report the issue in the project’s GitHub issue tracker.</p>
+        </details>
+        <details>
+          <summary>Is this the official MSEdgeRedirect website?</summary>
+          <p>No. This is an independently developed website proposal and is not affiliated with or endorsed by the original maintainer.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="contribute-section" id="contribute">
+      <div class="section-wrap contribute-inner">
+        <div>
+          <p class="eyebrow">Built in the open</p>
+          <h2>Help make the project better.</h2>
+          <p>Found a bug or want to contribute? Visit the original repository for issue reporting and contribution guidelines.</p>
+        </div>
+        <div class="contribute-actions">
+          <a class="button button-primary" href="https://github.com/rcmaehl/MSEdgeRedirect/issues">Report an issue <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="https://github.com/rcmaehl/MSEdgeRedirect/blob/main/CONTRIBUTING.md">Contributing guide <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-wrap footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><img src="assets/MSEdgeRedirect.ico" width="32" height="32" alt=""><span>MSEdge<span class="brand-accent">Redirect</span></span></a>
+        <p>A community website proposal for an open-source project.</p>
+      </div>
+      <div class="footer-links">
+        <div><span class="footer-label">Project</span><a href="https://github.com/rcmaehl/MSEdgeRedirect">GitHub repository</a><a href="https://github.com/rcmaehl/MSEdgeRedirect/releases">Releases</a><a href="https://github.com/rcmaehl/MSEdgeRedirect/blob/main/LICENSE">LGPL-3.0 license</a></div>
+        <div><span class="footer-label">Explore</span><a href="#features">Features</a><a href="#install">Installation</a><a href="#faq">FAQ</a></div>
+      </div>
+    </div>
+    <div class="section-wrap footer-bottom">
+      <span>© MSEdgeRedirect contributors. Project content belongs to its respective authors.</span>
+      <span>Independent website proposal · Not official or endorsed by the maintainer.</span>
+    </div>
+  </footer>
+</body>
+</html>
