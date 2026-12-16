@@ -9,6 +9,8 @@
   --line: rgba(159, 178, 205, .14);
   --accent: #61d9c2;
   --accent-strong: #38c8b3;
+  --button-green: #08745f;
+  --button-green-hover: #0b6655;
   --blue: #70a7ff;
   --header: rgba(16, 20, 29, .82);
   --shadow: 0 26px 70px rgba(0, 0, 0, .28);
@@ -27,6 +29,8 @@ html[data-theme="light"] {
   --line: rgba(37, 60, 86, .13);
   --accent: #078e7b;
   --accent-strong: #087c6d;
+  --button-green: #08745f;
+  --button-green-hover: #0b6655;
   --blue: #3179da;
   --header: rgba(245, 247, 251, .86);
   --shadow: 0 26px 70px rgba(33, 54, 80, .12);
@@ -34,7 +38,7 @@ html[data-theme="light"] {
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; }
-body { margin: 0; background: var(--page); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.7; transition: background .25s, color .25s; }
+body { margin: 0; background: var(--page); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.7; transition: background .25s, color .25s; zoom: 1.06; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -70,8 +74,8 @@ h1, h2, h3, p { margin-top: 0; }
 .hero-actions, .contribute-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 19px; border: 1px solid transparent; border-radius: 11px; font-size: 12px; font-weight: 800; transition: transform .2s, background .2s, border-color .2s; }
 .button:hover { transform: translateY(-2px); }
-.button-primary { background: var(--accent); color: #0c201e; box-shadow: 0 8px 24px rgba(56, 200, 179, .15); }
-.button-primary:hover { background: var(--accent-strong); }
+.button-primary { background: var(--button-green); color: #fff; box-shadow: 0 8px 24px rgba(8, 116, 95, .22); }
+.button-primary:hover { background: var(--button-green-hover); }
 .button-secondary { border-color: var(--line); background: var(--surface); color: var(--text); }
 .button-secondary:hover { border-color: var(--accent); }
 .button-secondary svg { width: 17px; height: 17px; }
